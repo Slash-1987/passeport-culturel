@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passeport culturel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a joyful classroom adventure, clear enough for 11-year-olds
+   IDEA: a real passport: navy cover, visa pages filled with ink stamps
+   PICTURE: the stamp page itself; every station is a stamp waiting to be inked
+   COLOUR and TYPE: passport navy ground, white visa paper, gold foil, one ink per station; Fredoka + Nunito
+   LAYOUT: one centred passport column, big tap targets for Chromebooks, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#1f2f6e,#0c1433);--page:light-dark(#fbfcff,#182046);--ink:light-dark(#18204a,#eef1ff);--mute:light-dark(#566091,#aab2da);--line:light-dark(#d5dbf2,#34407a);--gold:#f2c14e;--ok:#1e8449;--no:#c0392b;--soft:light-dark(#eef1fb,#222b58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) repeating-radial-gradient(circle at 50% -20%,transparent 0 22px,rgba(255,255,255,.035) 22px 23px);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.cover{max-width:860px;margin:0 auto;padding:22px 16px 6px;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cover h1{font:700 clamp(30px,5vw,46px)/1.05 Fredoka,sans-serif;margin:0;color:var(--gold);letter-spacing:.5px}
+.cover p{margin:2px 0 0;opacity:.85}
+.crest{width:64px;height:64px;flex:none}
+.book{max-width:860px;margin:10px auto 40px;background:var(--page);border-radius:18px;padding:clamp(18px,3.5vw,36px);box-shadow:0 18px 50px rgba(0,0,0,.35);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 36px;background-position:0 -1px}
+h2{font:600 clamp(24px,3.4vw,32px)/1.1 Fredoka,sans-serif;margin:0 0 6px}
+h3{font:600 21px/1.2 Fredoka,sans-serif;margin:22px 0 10px}
+.mute{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit;font-size:17px}
+input{min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--page);color:var(--ink);flex:1 1 220px}
+.b{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:var(--bg);color:#fff;font-weight:800;cursor:pointer}
+.b.gold{background:var(--gold);color:#1b2350}.b.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.b:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:16px}
+.st{--c:#888;aspect-ratio:1/.82;border:3px dashed var(--line);border-radius:22px;background:transparent;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px;cursor:pointer;text-align:center;font:600 18px/1.15 Fredoka,sans-serif;transition:transform .15s}
+.st:hover:not(:disabled){transform:scale(1.04);border-color:var(--c);color:var(--c)}
+.st small{font:700 13px Nunito,sans-serif}
+.st.done{border:4px double var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);transform:rotate(var(--r));cursor:default}
+.st.done b{font-size:34px;line-height:1}
+.st:disabled:not(.done){opacity:.45;cursor:not-allowed}
+.card{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--soft);margin-top:16px}
+.code{font:700 clamp(22px,4vw,30px) Fredoka,sans-serif;letter-spacing:2px;color:var(--ink);user-select:all}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.pill{background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:800;white-space:nowrap}
+.q{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.4;margin:10px 0 16px}
+.clue{background:var(--soft);border-left:5px solid var(--c,#888);padding:8px 14px;margin:6px 0;border-radius:6px}
+.ch{display:grid;gap:10px}
+.ch button{min-height:54px;text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--page);color:var(--ink);cursor:pointer;font-weight:700}
+.ch button:hover:not(:disabled){border-color:var(--c,#888)}
+.ch button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--page));border-color:var(--ok)}
+.ch button.no{background:color-mix(in srgb,var(--no) 16%,var(--page));border-color:var(--no)}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;border:2px solid}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--no)}
+.fb strong{font:600 20px Fredoka,sans-serif}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tile{width:54px;height:62px;display:grid;place-items:center;border-radius:10px;background:var(--gold);color:#1b2350;font:700 30px Fredoka,sans-serif;box-shadow:0 4px 0 #b88a1d}
+.big{font:700 clamp(40px,8vw,72px)/1 Fredoka,sans-serif;color:var(--c,var(--gold))}
+.stampbig{width:min(260px,70vw);aspect-ratio:1;border:8px double var(--c);border-radius:50%;display:grid;place-items:center;margin:20px auto;color:var(--c);transform:rotate(-8deg);animation:thump .45s ease-out;text-align:center;font:700 22px/1.1 Fredoka,sans-serif;padding:20px}
+@keyframes thump{0%{transform:scale(2.2) rotate(-20deg);opacity:0}70%{transform:scale(.95) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details{margin:8px 0;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--page)}
+summary{cursor:pointer;font-weight:800}
+.key li{margin:6px 0}.flag{color:var(--no);font-weight:800}
+.lives{letter-spacing:4px;color:var(--no);font-size:22px}
+a{color:inherit}
+.small{font-size:14px}
+:root.champ body{background:linear-gradient(160deg,#7a5a12,#c9962a 45%,#7a5a12) fixed}
+:root.champ .cover h1{color:#fff;text-shadow:0 2px 0 #7a5a12}
+.badge{background:var(--gold);border-color:#b88a1d;color:#1b2350}
+.champcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:#b88a1d;background:color-mix(in srgb,var(--gold) 20%,var(--page))}
+.diploma{text-align:center;border:6px double #b88a1d;border-radius:18px;padding:clamp(18px,4vw,36px);background:color-mix(in srgb,var(--gold) 12%,var(--page));animation:rise .6s ease-out}
+.seal{width:110px;height:110px;margin:0 auto 6px;display:block;animation:spin 1s ease-out}
+.dk{margin:0;font:600 18px Fredoka,sans-serif;color:var(--mute)}
+.dt{font-size:clamp(28px,5vw,42px);color:#b88a1d;margin:0 0 8px}
+.dn{font:700 clamp(30px,6vw,48px)/1.1 Fredoka,sans-serif;margin:4px 0 12px}
+.note{font-weight:800;color:#b88a1d}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+@keyframes rise{0%{transform:translateY(30px) scale(.95);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spin{0%{transform:rotate(-180deg) scale(.3)}100%{transform:none}}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px;min-height:10px}
+.card2{padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--page);color:var(--ink);cursor:grab;font-weight:700;text-align:left;box-shadow:0 3px 0 var(--line);max-width:100%}
+.card2.sel{outline:3px solid var(--c);transform:translateY(-3px)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.bin{border:3px dashed var(--c);border-radius:14px;padding:10px;min-height:120px;background:color-mix(in srgb,var(--c) 7%,var(--page));cursor:pointer}
+.bin.over{background:color-mix(in srgb,var(--c) 22%,var(--page))}
+.bin h4{font:600 18px Fredoka,sans-serif;margin:0 0 8px;color:var(--c)}
+.chip{font-size:14px;background:color-mix(in srgb,var(--ok) 16%,var(--page));border:1px solid var(--ok);border-radius:8px;padding:4px 8px;margin:4px 0}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
+.mem button{min-height:112px;border-radius:14px;border:2px solid var(--line);font:700 15px/1.3 Nunito,sans-serif;padding:10px;cursor:pointer;background:var(--page);color:var(--ink)}
+.mem button.down{background:var(--c);border-color:var(--c);color:#fff;font:700 38px Fredoka,sans-serif}
+.mem button.up{animation:pop .25s ease-out}
+.mem button.term{border-color:var(--c);color:var(--c);font:600 20px Fredoka,sans-serif}
+.mem button.found{background:color-mix(in srgb,var(--ok) 14%,var(--page));border-color:var(--ok);color:var(--ink)}
+@keyframes pop{0%{transform:scaleX(.2)}100%{transform:scaleX(1)}}
+.tl{display:grid;gap:8px;padding:0;margin:0 0 14px;list-style:none}
+.tlr{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--page)}
+.tlr.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--page))}.tlr.no{border-color:var(--no)}
+.yr{font:700 18px Fredoka,sans-serif;min-width:44px;color:var(--c)}
+.mv{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font-weight:800}
+.mv:disabled{opacity:.35;cursor:default}
+</style></head><body>
+<header class="cover"><svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#f2c14e" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#f2c14e" stroke-width="2.5"/><path d="M15 32h34M32 15c-7 9-7 25 0 34M32 15c7 9 7 25 0 34" fill="none" stroke="#f2c14e" stroke-width="2.5"/></svg>
+<div><h1>Passeport culturel</h1><p>Révision · Unité Interactions (6IN)</p></div></header>
+<main class="book" id="app" aria-live="polite">Chargement…</main>
+<script>
+{
+/* ---------- Banque de questions ----------
+ Chaque question : q (question), a (bonne réponse), w (mauvaises réponses) ou o (choix dans un ordre fixe), e (explication).
+ f:1 = réponse à vérifier par l'enseignant·e (ligne vide dans le cahier). */
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const others=(l,a,n)=>shuf(l.filter(x=>x!==a)).slice(0,n);
+const V=(d,a,w,e)=>({q:`Quel mot correspond à cette définition ? « ${d} »`,a,w,e});
+const CATS=["Ségrégation","Assimilation","Pluralisme","Accommodement"];
+const A=(t,a,e)=>({q:`Quelle approche de la diversité culturelle ? « ${t} »`,a,o:CATS,e,t,k:"A"});
+const WV=["Occidentale","PNMI"];
+const W=(t,a)=>({q:`Quelle vision du monde ? « ${t} »`,a,o:WV,t,k:"W",e:a=="PNMI"?"C'est la vision du monde des Premières Nations, des Métis et des Inuit (PNMI).":"C'est la vision du monde occidentale."});
+const CAUSES=["Changements environnementaux et géographiques","Progrès technologiques","Contacts avec d'autres sociétés","Facteurs économiques","Changements sociaux et politiques"];
+const C=(t,a,e)=>({q:`Quelle cause de changement culturel ? « ${t} »`,a,o:CAUSES,e});
+const ORGS=["UNICEF","HCR (UNHCR)","Médecins Sans Frontières","UNESCO","Amnesty International","World Vision","ONU"];
+const M=(t,a,e)=>({q:`Mission : ${t} Quel organisme envoies-tu ?`,a,w:others(ORGS,a,3),e,t,k:"M"});
+const P=(t,a,w,e)=>({q:`Qui est cet humanitaire ? « ${t} »`,a,w,e,t,k:"P"});
+
+const ST=[
+{id:"voc",n:"Vocabulaire",ink:"#c0392b",pk:6,
+q:[
+V("Lorsqu'un groupe minoritaire adopte les coutumes et les pratiques culturelles du groupe majoritaire dans la société.","Assimilation",["Accommodement","Pluralisme","Acculturation"],"Assimiler, c'est devenir semblable au groupe majoritaire."),
+V("La séparation de la société fondée sur la race, l'origine ethnique ou la religion par des facteurs juridiques ou sociaux.","Ségrégation",["Xénophobie","Assimilation","Pluralisme"],"Ségrégation = séparer les groupes, par la loi ou par la société."),
+V("Apporter des modifications pour que les gens respectent les différences culturelles.","Accommodement",["Assimilation","Acculturation","Ségrégation"],"Avec l'accommodement, c'est la société qui s'adapte : repas halal, salle de prière, documents traduits…"),
+V("Un devoir ou une obligation que l'on attend des gens selon leurs rôles.","Responsabilité",["Rôle","Immigration","Accommodement"],"Le rôle, c'est qui tu es (élève, sœur…). La responsabilité, c'est ce que tu dois faire dans ce rôle."),
+V("Une fonction ou une tâche d'une personne ou d'une chose dans différentes situations.","Rôle",["Responsabilité","Tradition","Pluralisme"],"Tu as plusieurs rôles : élève, ami·e, coéquipier·ère, enfant…"),
+V("Lorsque les cultures coexistent, interagissent et dialoguent entre elles tout en conservant leurs identités culturelles uniques.","Pluralisme",["Multiculturalisme","Assimilation","Acculturation"],"Attention : le pluralisme, ce sont des cultures qui interagissent en gardant leur identité. Le multiculturalisme, c'est une société faite de nombreuses cultures."),
+V("Venir dans un pays pour y vivre de façon permanente.","Immigration",["Émigration","Accommodement","Acculturation"],"On immigre quand on arrive dans un pays. On émigre quand on quitte son pays."),
+V("Une société composée de nombreuses races, religions et groupes ethniques différents.","Multiculturalisme",["Pluralisme","Ségrégation","Assimilation"],"Le Canada est une société multiculturelle."),
+{q:"Que veut dire « accommodement » ?",a:"Faire des modifications pour respecter les différences culturelles",w:["Adopter la culture du groupe majoritaire","Séparer les groupes par la loi","Avoir peur des autres cultures"],e:"Exemple : la cafétéria de l'école offre un repas halal."},
+{q:"Que veut dire « ségrégation » ?",a:"Séparer les groupes selon la race, l'origine ethnique ou la religion",w:["Échanger des pratiques culturelles","Faire des modifications pour respecter les cultures","Venir vivre dans un nouveau pays"],e:"Exemple : les réserves imposées par la Loi sur les Indiens."},
+{q:"Tu es la grande sœur. « Garder ton petit frère après l'école », c'est…",a:"une responsabilité",w:["un rôle","une tradition culturelle","une vision du monde"],e:"Grande sœur = un rôle. Garder ton frère = une responsabilité liée à ce rôle."},
+{q:"Lequel est un rôle ?",a:"Coéquipier ou coéquipière",w:["Faire ses devoirs","Promener le chien","Faire la vaisselle"],e:"Enfant, élève, frère ou sœur, cousin, voisin et coéquipier sont des rôles."},
+{q:"Laquelle est une responsabilité ?",a:"Faire ses devoirs",w:["Élève","Cousin ou cousine","Voisin ou voisine"],e:"Les tâches ménagères, les devoirs et prendre soin de ses frères et sœurs sont des responsabilités."},
+{q:"« Être capitaine de l'équipe de soccer », c'est…",a:"un rôle",w:["une responsabilité","une tradition culturelle","un accommodement"],e:"Capitaine est un rôle. Encourager l'équipe serait une responsabilité liée à ce rôle."}],
+g:[
+V("La peur ou l'aversion envers les personnes d'autres cultures ou d'autres pays.","Xénophobie",["Ethnocentrisme","Ségrégation","Assimilation"],"Xéno = étranger, phobie = peur."),
+V("La croyance que sa propre culture est supérieure et le jugement porté sur les autres cultures par rapport à la sienne.","Ethnocentrisme",["Xénophobie","Assimilation","Pluralisme"],"Ethnocentrisme : se mettre au centre et juger les autres à partir de soi."),
+V("Lorsque le contact entre les cultures entraîne un échange de pratiques et d'adaptations culturelles.","Acculturation",["Assimilation","Accommodement","Pluralisme"],"Acculturation = un échange entre cultures. Assimilation = un groupe adopte la culture de l'autre."),
+V("Un ensemble de personnes ayant des races, religions, ethnies, expériences et modes de vie différents.","Diversité",["Multiculturalisme","Pluralisme","Parenté"],"Une classe peut avoir beaucoup de diversité !"),
+{q:"Quelle est la différence entre l'assimilation et l'acculturation ?",a:"Dans l'assimilation, le groupe minoritaire adopte la culture majoritaire; dans l'acculturation, les cultures s'échangent des pratiques",w:["Ce sont deux mots qui veulent dire la même chose","Dans l'acculturation, un groupe perd toute sa culture; dans l'assimilation, les cultures s'échangent des pratiques","L'assimilation, c'est séparer les groupes par la loi"],e:"Assimilation = à sens unique. Acculturation = un échange."},
+{q:"Un camarade dit : « Notre façon de fêter est la seule bonne façon. » Cela montre…",a:"de l'ethnocentrisme",w:["de la xénophobie","du pluralisme","de l'accommodement"],e:"Juger les autres cultures à partir de la sienne, c'est de l'ethnocentrisme."},
+{q:"Quelqu'un refuse de louer un appartement à une famille parce qu'elle vient d'un autre pays. Quel mot décrit le mieux cette attitude ?",a:"Xénophobie",w:["Acculturation","Pluralisme","Accommodement"],e:"La peur ou l'aversion envers les gens d'autres pays, c'est de la xénophobie. Ici, elle mène à de la discrimination."},
+{q:"Une famille arrivée au Canada apprend à patiner et ses voisins apprennent à cuisiner ses plats traditionnels. C'est…",a:"de l'acculturation",w:["de l'assimilation","de la ségrégation","de l'ethnocentrisme"],e:"Les deux cultures échangent des pratiques : c'est l'acculturation."},
+{q:"Quelle phrase utilise correctement le mot « multiculturalisme » ?",a:"Le Canada a adopté le multiculturalisme comme politique nationale.",w:["Le multiculturalisme, c'est avoir peur des autres cultures.","Le multiculturalisme oblige tout le monde à parler la même langue.","Le multiculturalisme sépare les groupes par la loi."],e:"Le multiculturalisme, c'est une société de nombreuses cultures. Au Canada, c'est aussi une politique officielle."}]},
+
+{id:"div",n:"Approches de la diversité",ink:"#1e8449",pk:6,
+q:[
+{q:"En quelle année le Canada a-t-il adopté sa politique officielle de multiculturalisme ?",a:"1971",o:["1968","1970","1971","1982"],e:"En 1971, le Canada est devenu le premier pays au monde à adopter le multiculturalisme comme politique nationale."},
+{q:"Quel pays a été le premier au monde à adopter officiellement le multiculturalisme comme politique nationale ?",a:"Le Canada",w:["Les États-Unis","La Suisse","Singapour"],e:"Le Canada, en 1971."},
+A("La cafétéria de l'école offre un repas halal aux élèves.","Accommodement","L'école s'adapte pour respecter une pratique religieuse."),
+A("Une école aménage une salle de prière pour les élèves.","Accommodement","C'est un accommodement religieux."),
+A("Au Canada, les recommandations alimentaires sont traduites dans plus de 35 langues, y compris des langues autochtones.","Accommodement","C'est un accommodement linguistique."),
+A("La Loi sur les Indiens a forcé les Premières Nations à vivre dans des réserves.","Ségrégation","C'est une séparation imposée par la loi."),
+A("Après la construction du chemin de fer, une taxe d'entrée a été imposée aux immigrants chinois.","Ségrégation","La taxe servait à décourager les gens de Chine d'immigrer au Canada."),
+A("Pendant la Deuxième Guerre mondiale, des Canadiens d'origine japonaise ont été forcés de vivre dans des camps d'internement.","Ségrégation","Un groupe a été séparé du reste de la société par la loi."),
+A("Mes ancêtres ont changé leur nom pour un nom à consonance plus anglaise.","Assimilation","Changer de nom pour mieux s'intégrer, c'est de l'assimilation."),
+A("Dans les pensionnats, les enfants des Premières Nations n'avaient pas le droit de parler leur langue.","Assimilation","Interdire leur langue, c'est de l'assimilation forcée. (Les pensionnats séparaient aussi les enfants de leur famille : c'était donc aussi une forme de ségrégation.)"),
+A("La Suisse a quatre langues officielles et beaucoup de citoyens en parlent plusieurs.","Pluralisme","Les cultures coexistent et gardent leur identité."),
+A("Vancouver organise un grand Nouvel An chinois où des gens de tous les horizons participent.","Pluralisme","Les cultures se rencontrent tout en gardant leur identité."),
+A("Les codes vestimentaires permettent de porter le turban, le hijab ou la kippa.","Accommodement","C'est un accommodement religieux."),
+A("Lors d'un procès, une personne peut prêter serment sur la Bible, la Torah ou le Coran.","Accommodement","C'est un accommodement juridique."),
+A("Plusieurs pow-wows en Saskatchewan sont ouverts au public, et tout le monde peut y assister.","Pluralisme","Des gens de différentes cultures célèbrent ensemble, et chaque culture garde son identité."),
+A("Le festival Mosaic, à Regina, présente des pavillons de plusieurs cultures.","Pluralisme","Les cultures se partagent et se célèbrent ensemble.")],
+g:[
+{q:"En quelle année la Charte canadienne des droits et libertés a-t-elle été adoptée ?",a:"1982",o:["1867","1971","1982","1988"],e:"La Charte (1982) cherchait à s'attaquer aux inégalités entre les citoyens."},
+{q:"En quelle année la Loi sur le multiculturalisme canadien a-t-elle été adoptée ?",a:"1988",o:["1971","1982","1988","1999"],e:"La Loi de 1988 voit le multiculturalisme comme ce qui façonne la société canadienne."},
+{q:"Pourquoi la politique de multiculturalisme de 1971 a-t-elle été adoptée ?",a:"Pour mieux tenir compte de l'augmentation de la diversité au Canada",w:["Pour limiter l'immigration au Canada","Pour créer des réserves","Pour que l'anglais soit la seule langue officielle"],e:"Avant, les tensions dans les communautés francophones avaient mené à la Loi sur les langues officielles."},
+{q:"Les tensions croissantes dans les communautés francophones, surtout au Québec, ont mené à l'adoption de…",a:"la Loi sur les langues officielles",w:["la Loi sur les Indiens","la Loi sur les terres du Dominion","la taxe d'entrée des Chinois"],e:"Cette loi protégeait les droits linguistiques et la culture des Canadiens français."},
+{q:"Que s'est-il passé après les modifications de la Loi sur l'immigration en 1976 ?",a:"Plus d'immigrants sont venus de pays non européens",w:["Plus aucun immigrant n'a pu venir au Canada","Tous les immigrants devaient venir d'Europe","Les immigrants recevaient 160 acres de terre"],e:"Les Canadiens ont alors compris qu'il fallait s'attaquer à la discrimination que vivaient ces nouveaux Canadiens."},
+{q:"Pourquoi la politique de multiculturalisme a-t-elle été contestée ?",a:"Certains croient qu'elle mène à la division de la population; d'autres croient qu'elle fait partie de l'identité du Canada",w:["Parce que tout le monde est d'accord avec elle","Parce qu'elle interdit les fêtes culturelles","Parce qu'elle a été adoptée en 1867"],e:"« Contestée » veut dire qu'elle fait l'objet d'un débat."},
+{q:"Avant 1970, d'où venaient la plupart des immigrants au Canada ?",a:"De pays européens",w:["D'Asie","D'Afrique","D'Amérique du Sud"],e:"Après les modifications de la Loi sur l'immigration en 1976, de plus en plus d'immigrants sont venus de pays non européens."},
+{q:"Dans les notes, que veut dire « contestée » ?",a:"Qui fait l'objet d'un débat ou d'un désaccord",w:["Acceptée par tout le monde","Interdite par la loi","Oubliée depuis longtemps"],e:"La politique de multiculturalisme a été contestée : certains l'appuient, d'autres la critiquent."},
+A("Une nouvelle famille arrête de parler sa langue à la maison pour que les enfants « s'intègrent mieux ».","Assimilation","La famille perd sa langue pour adopter celle de la majorité."),
+A("Autrefois au Canada, des personnes juives n'avaient pas le droit d'aller à certaines plages, dans certains clubs et dans certains quartiers.","Ségrégation","C'est une séparation par des facteurs sociaux."),
+A("Une entreprise permet à ses employés de prendre congé pour le Diwali ou l'Aïd.","Accommodement","L'entreprise s'adapte aux fêtes religieuses de ses employés."),
+A("Des familles d'immigrants doivent vivre dans des quartiers à faible revenu parce qu'on refuse de leur louer un logement ailleurs.","Ségrégation","C'est la marginalisation urbaine, une forme de ségrégation."),
+A("L'Union européenne protège les différences culturelles et linguistiques de ses pays membres.","Pluralisme","Les cultures coexistent en gardant leur identité."),
+A("À Singapour, les lois sur le logement mélangent les groupes ethniques et de nombreuses fêtes sont célébrées.","Pluralisme","Les groupes vivent ensemble et partagent leurs fêtes."),
+A("Une femme se sent obligée de se convertir à la religion de son mari.","Assimilation","La conversion religieuse peut être une forme d'assimilation."),
+A("Des nouveaux arrivants adoptent peu à peu les valeurs et les croyances de la culture dominante et abandonnent les leurs.","Assimilation","Dans l'assimilation, on adopte de nouvelles façons de faire et on abandonne les traditions."),
+A("Un hôpital permet à une patiente d'être soignée par une femme médecin et respecte les périodes de jeûne.","Accommodement","C'est un accommodement médical."),
+A("Des cercles de détermination de la peine sont utilisés lors de certains procès autochtones.","Accommodement","C'est un accommodement juridique."),
+A("Aux États-Unis, les lois Jim Crow séparaient les Noirs et les Blancs.","Ségrégation","Une séparation imposée par la loi."),
+A("En Afrique du Sud, l'apartheid séparait les gens selon leur race.","Ségrégation","Une séparation imposée par la loi."),
+A("En Inde, le système des castes sépare les gens en groupes sociaux.","Ségrégation","Une séparation par des facteurs sociaux."),
+{q:"Quelle est la différence entre l'accommodement et l'assimilation ?",a:"Avec l'accommodement, la société s'adapte à la personne; avec l'assimilation, la personne abandonne sa culture pour celle de la majorité",w:["Avec l'accommodement, la personne abandonne sa culture; avec l'assimilation, la société s'adapte à elle","Ce sont deux exemples de ségrégation","Les deux veulent dire séparer les groupes"],e:"Un repas halal à l'école = accommodement. Changer de nom pour s'intégrer = assimilation."}]},
+
+{id:"cul",n:"Culture et vision du monde",ink:"#7d3c98",pk:6,
+q:[
+{q:"Les croyances, les coutumes et les rituels transmis d'une génération à l'autre sont…",a:"des traditions culturelles",w:["une vision du monde","la parenté","l'immigration"],e:"Fêtes, repas, vêtements, musique, danses et histoires sont des traditions culturelles."},
+{q:"La façon dont nous voyons le monde qui nous entoure et dont nous interagissons avec lui, c'est…",a:"la vision du monde",w:["les traditions culturelles","la parenté","le pluralisme"],e:"Notre vision du monde influence nos valeurs, nos croyances et nos décisions."},
+{q:"Le Diwali, le pow-wow et le Dia de los Muertos sont des exemples de…",a:"fêtes et célébrations",w:["vêtements traditionnels","repas traditionnels","rites de passage"],e:"Ce sont des traditions culturelles : des fêtes et célébrations."},
+{q:"La Bar/Bat Mitzvah, la Quinceañera et la quête de vision sont des…",a:"rites de passage",w:["repas traditionnels","vêtements traditionnels","fêtes nationales"],e:"Un rite de passage marque une nouvelle étape de la vie."},
+{q:"Le kimono, le sari, le hanbok et la jupe à rubans sont des…",a:"vêtements traditionnels",w:["rites de passage","repas traditionnels","danses"],e:"Kimono (Japon), sari (Inde), hanbok (Corée), jupe à rubans (Premières Nations et Métis)."},
+{q:"La bannique, les tapas et le mezzé sont des…",a:"aliments ou repas traditionnels",w:["rites de passage","vêtements traditionnels","fêtes religieuses"],e:"Bannique (Premières Nations), tapas (Espagne), mezzé (Moyen-Orient)."},
+W("La terre est sacrée et liée aux êtres humains.","PNMI"),
+W("Le temps est vu comme linéaire.","Occidentale"),
+W("La communauté est consultée et les décisions se prennent par consensus.","PNMI"),
+W("L'individualisme et l'indépendance sont importants.","Occidentale"),
+{q:"Usain Bolt a grandi en Jamaïque. Comment ce lieu l'a-t-il influencé ?",a:"La Jamaïque a une tradition de sprint et la course est accessible à tous",w:["Il a appris à coudre dans un orphelinat","Il a grandi pendant la Renaissance élisabéthaine","Le concept du « lagom » fait partie de sa culture"],e:"La compétition « Champs » est aussi très importante en Jamaïque."},
+{q:"Le concept suédois du « lagom » (être satisfait et ne pas trop consommer) a influencé…",a:"Greta Thunberg",w:["Coco Chanel","Usain Bolt","William Shakespeare"],e:"Greta a grandi en Suède, un pays très conscient de l'environnement."},
+C("Une sécheresse oblige un peuple à déménager et à changer sa façon de cultiver.","Changements environnementaux et géographiques","L'environnement change, alors les gens doivent s'adapter ou déménager."),
+C("Les téléphones intelligents changent la façon dont les familles communiquent.","Progrès technologiques","Une nouvelle technologie change nos habitudes."),
+{q:"Lequel n'est PAS une des principales causes du changement culturel ?",a:"La météo d'une seule journée",w:["Les progrès technologiques","Les contacts avec d'autres sociétés","Les facteurs économiques"],e:"Les 5 causes : environnement et géographie, technologie, contacts avec d'autres sociétés, économie, changements sociaux et politiques."}],
+g:[
+W("La spiritualité fait partie de la vie quotidienne.","PNMI"),
+W("Il y a une séparation de l'Église et de l'État.","Occidentale"),
+W("Les humains sont au sommet de la chaîne alimentaire et contrôlent la terre et les animaux.","Occidentale"),
+W("Le collectivisme et l'interdépendance sont importants.","PNMI"),
+W("Le temps est vu comme cyclique.","PNMI"),
+W("La terre est utilisée pour les ressources et le bénéfice économique.","Occidentale"),
+W("Les dirigeants prennent les décisions; il existe une hiérarchie.","Occidentale"),
+C("Le contact avec les Européens a eu un impact profond sur la culture des Premières Nations.","Contacts avec d'autres sociétés","Quand des cultures se rencontrent, elles échangent des pratiques, et certaines sont forcées d'en adopter."),
+C("Une crise économique change les modes de vie et les classes sociales.","Facteurs économiques","L'économie peut réorganiser les classes, les valeurs et les modes de vie."),
+C("Une guerre oblige des milliers de personnes à quitter leur pays.","Changements sociaux et politiques","Les guerres et les conflits entraînent souvent des migrations."),
+{q:"Une société qui dépend des machines pour faire le travail manuel est une société…",a:"industrielle",w:["de chasseurs-cueilleurs","pastorale et horticole","post-industrielle"],e:"Avec les machines, les populations deviennent plus urbaines; les écoles et hôpitaux apparaissent."},
+{q:"Une société qui met l'accent sur l'information, les services et la technologie est une société…",a:"post-industrielle",w:["industrielle","de chasseurs-cueilleurs","pastorale et horticole"],e:"C'est le type de société dans lequel nous vivons au Canada aujourd'hui."},
+{q:"Une société qui passe la majeure partie de son temps à trouver de la nourriture pour survivre est une société…",a:"de chasseurs-cueilleurs",w:["industrielle","post-industrielle","pastorale et horticole"],e:"Les sociétés pastorales et horticoles ont ensuite eu des sources de nourriture plus fiables."},
+{q:"Dans la parenté iroquoise, comment appelle-t-on la sœur de ta mère ?",a:"Mère",w:["Tante","Grand-mère","Cousine"],e:"Dans la parenté iroquoise, la sœur de ta mère est aussi appelée « mère », et le frère de ton père, « père »."},
+{q:"Dans la parenté iroquoise, comment appelle-t-on les enfants de la sœur de ta mère ?",a:"Frères et sœurs",w:["Cousins et cousines","Neveux et nièces","Oncles et tantes"],e:"Puisque la sœur de ta mère est aussi ta « mère », ses enfants sont tes frères et sœurs."},
+{q:"Que peut déterminer la parenté ?",a:"Comment on trace la lignée, comment les décisions sont prises, où les gens vivent et la structure des familles",w:["Seulement la date de naissance","Le climat d'une région","Le prix des aliments"],e:"Les modèles de parenté montrent comment les gens de différentes cultures sont liés les uns aux autres."},
+{q:"Une société qui valorise ce qui est le mieux pour le groupe est une société…",a:"communautaire",w:["individualiste","industrielle","de chasseurs-cueilleurs"],e:"Les sociétés individualistes valorisent l'indépendance de chaque personne."},
+{q:"Un même geste peut être poli dans une culture et…",a:"offensant dans une autre",w:["toujours poli partout","interdit par la loi partout","inutile dans toutes les cultures"],e:"Il est important de comprendre ces différences culturelles pour éviter les conflits."},
+{q:"Selon les notes, les grandes villes qui comptent plusieurs cultures valorisent souvent…",a:"l'égalité, la diversité, la tolérance et l'innovation",w:["seulement la tradition","l'isolement et la séparation","la ségrégation"],e:"Les régions rurales valorisent plus souvent la communauté, la tradition, l'entraide et une solide éthique de travail."},
+{q:"Comment la vie des Premières Nations a-t-elle changé après le contact avec les Européens ?",a:"Les bisons ont presque disparu, les cérémonies traditionnelles ont été interdites et des langues ont été perdues à cause des pensionnats",w:["Rien n'a changé dans leur façon de vivre","Elles ont reçu des parcelles de 160 acres","Elles sont devenues la majorité au Canada"],e:"Elles ont aussi été placées dans des réserves, souvent loin de leurs terres traditionnelles."},
+{q:"Pourquoi plusieurs Premières Nations ont-elles dû se tourner vers l'agriculture ?",a:"Parce que les bisons avaient presque disparu",w:["Parce qu'elles avaient trop de terres","À cause du PCIS","À cause des éruptions volcaniques"],e:"C'est un exemple de changement culturel causé par le contact avec d'autres sociétés."},
+{q:"Frida Kahlo a été influencée par…",a:"l'art populaire mexicain et la culture autochtone",w:["l'art grec et romain","les fresques de rue de New York","les paysages rocailleux de la Catalogne"],e:"Elle se peignait souvent vêtue de vêtements traditionnels tehuanes."}]},
+
+{id:"pra",n:"Les Prairies, hier et aujourd'hui",ink:"#c27c0e",pk:6,
+q:[
+{q:"Lequel n'était PAS un des groupes majeurs vivant dans les Prairies au début des années 1900 ?",a:"Les colons africains",w:["Les Premières Nations","Les colons européens","Les Métis"],e:"De petits groupes d'Afro-Américains sont venus dans les Prairies, mais ce n'était pas un groupe majeur."},
+{q:"Quels peuples font partie des Premières Nations des Prairies ?",a:"Cris, Dakotas, Nakotas, Lakotas, Saulteaux et Dénés",w:["Haïdas et Salish","Mohawks et Hurons-Wendat","Aborigènes australiens"],e:"Chaque groupe a sa propre langue, ses coutumes et ses traditions."},
+{q:"Les Métis descendent…",a:"de colons européens et de peuples autochtones",w:["d'immigrants islandais","de travailleurs chinois","de Mennonites russes"],e:"Les Métis sont l'un des peuples autochtones des Prairies."},
+{q:"Quand a eu lieu la plus grande vague d'immigration vers l'Ouest canadien ?",a:"Entre 1867 et 1914",w:["Entre 1945 et 1970","Entre 1800 et 1850","Entre 1971 et 1988"],e:"Pendant ce temps, les Premières Nations étaient déplacées et forcées de s'installer dans des réserves."},
+{q:"Quelle loi divisait les terres en parcelles de 160 acres à faible coût ?",a:"La Loi sur les terres du Dominion (1872)",w:["La Loi sur les Indiens","La Loi sur le multiculturalisme","La Charte des droits et libertés"],e:"Elle a créé de nouvelles exploitations agricoles pour peupler les Prairies."},
+{q:"Qui étaient les premiers migrants arrivés dans les Prairies ?",a:"Des Roumains et des Ukrainiens",w:["Des Chinois","Des Islandais","Des Mormons"],e:"Ces Européens de l'Est avaient des connaissances agricoles utiles dans les Prairies."},
+{q:"Quelle communauté de la Saskatchewan a une grande population francophone ?",a:"Gravelbourg",w:["Taishan","Stratford","Reykjavik"],e:"St. Isidore-de-Bellevue a aussi une grande population francophone."},
+{q:"Aujourd'hui, de quelle région du monde viennent la plupart des nouveaux immigrants en Saskatchewan ?",a:"L'Asie",o:["L'Europe","L'Asie","L'Afrique","L'Amérique du Sud"],e:"Au recensement de 2021, les trois principaux pays d'origine sont les Philippines, l'Inde et la Chine."},
+{q:"Les nouveaux immigrants en Saskatchewan viennent de plus de combien de pays ?",a:"150",o:["50","150","300","500"],e:"La Saskatchewan accueille des immigrants de plus de 150 pays."},
+{q:"Selon le recensement de 2021, quels sont les trois principaux pays d'origine des immigrants récents en Saskatchewan ?",a:"Les Philippines, l'Inde et la Chine",w:["Le Royaume-Uni, l'Allemagne et l'Ukraine","Les États-Unis, le Mexique et la France","L'Islande, la Roumanie et la Belgique"],e:"Tous les trois sont des pays d'Asie."},
+{q:"Le Programme des candidats immigrants de la Saskatchewan (PCIS) aide les immigrants à…",a:"trouver un emploi dans la province",w:["recevoir 160 acres de terre","payer une taxe d'entrée","apprendre la course à pied"],e:"Le PCIS peut accélérer le processus pour les employeurs et les travailleurs."},
+{q:"Pourquoi la plupart des immigrants viennent-ils en Saskatchewan aujourd'hui ?",a:"Pour des raisons économiques (le travail) et pour obtenir la résidence permanente",w:["Pour fuir des éruptions volcaniques","Pour construire le chemin de fer","Parce que la terre est gratuite"],e:"Le PCIS les aide à trouver un emploi."}],
+g:[
+{q:"Quels immigrants ont quitté leur pays à cause de catastrophes naturelles ?",a:"Les Islandais et les Chinois",w:["Les Mennonites et les Doukhobors","Les Mormons et les Juifs","Les Ukrainiens et les Roumains"],e:"En Islande, des éruptions volcaniques avaient pollué les sols. La région de Taishan, en Chine, avait connu des catastrophes naturelles."},
+{q:"Pourquoi des migrants chinois sont-ils venus au Canada dans les années 1800 ?",a:"Pour construire le chemin de fer Canadien Pacifique",w:["Pour cultiver des parcelles de 160 acres","Pour fuir des éruptions volcaniques","Pour fonder Gravelbourg"],e:"La plupart venaient de Taishan, dans le Guangdong, qui avait connu des catastrophes naturelles et une guerre civile."},
+{q:"Les Mennonites et les Doukhobors ont fui la persécution dans quel pays ?",a:"La Russie",w:["L'Islande","La Chine","Les États-Unis"],e:"Ces agriculteurs prospères ont apporté le concept de partage communautaire des biens."},
+{q:"Quels groupes ont fui la persécution dans leur pays d'origine ?",a:"Les Afro-Américains, les Juifs, les Mormons, les Mennonites et les Doukhobors",w:["Les Islandais et les Chinois","Les Britanniques et les Belges","Les Roumains et les Ukrainiens"],e:"Ils cherchaient une vie meilleure et une société plus tolérante dans les Prairies."},
+{q:"Où les Mormons se sont-ils installés ?",a:"En Alberta",w:["Au Manitoba","À Gravelbourg","En Colombie-Britannique"],e:"Les Mormons et les Juifs fuyaient la persécution religieuse."},
+{q:"Quelle ville est devenue la plus grande base de la communauté juive dans les Prairies ?",a:"Winnipeg",w:["Regina","Saskatoon","Calgary"],e:"Les Juifs espéraient trouver une société plus tolérante au Canada."},
+{q:"Quels immigrants le gouvernement canadien considérait-il comme les plus « désirables » ?",a:"Les Britanniques, les Belges, les Américains, les Polonais, les Néerlandais, les Allemands, les Finlandais et les Scandinaves",w:["Les Chinois","Les Afro-Américains","Les Juifs et les Mormons"],e:"Le gouvernement favorisait ceux qu'il croyait capables de défendre le « britannisme » du Canada."},
+{q:"Pendant que les immigrants s'installaient dans les Prairies, que se passait-il pour les Premières Nations ?",a:"Elles étaient déplacées et forcées de s'installer dans des réserves",w:["Elles recevaient des parcelles de 160 acres","Elles devenaient la majorité de la population","Elles construisaient le chemin de fer"],e:"C'est un exemple de ségrégation."},
+{q:"Les Mennonites et les Doukhobors ont apporté dans les Prairies…",a:"le concept de partage communautaire des biens",w:["la tradition du sprint","la Loi sur les terres du Dominion","la taxe d'entrée"],e:"Ils étaient des agriculteurs prospères."},
+{q:"La Saskatchewan a des défis démographiques à cause…",a:"d'un faible taux de fécondité et d'une population vieillissante",w:["d'une population trop jeune","d'un trop grand nombre de naissances","d'un manque de terres agricoles"],e:"C'est pourquoi la province dépend de l'immigration."},
+{q:"Quelle est la principale raison de la croissance récente de la population de la Saskatchewan ?",a:"L'immigration internationale",w:["Les gens qui arrivent d'autres provinces","Le grand nombre de naissances","Le retour des aînés"],e:"La Saskatchewan perd même des gens au profit d'autres provinces."},
+{q:"Pourquoi certains immigrants ont-ils quitté leur pays au début des années 1900 ?",a:"La persécution, la surpopulation, le chômage et des conditions de vie difficiles",w:["Pour obtenir la résidence permanente grâce au PCIS","Pour participer au Nouvel An chinois de Vancouver","Parce que le Canada était surpeuplé"],e:"Plusieurs voyaient aussi le Canada comme une terre d'occasions."}]},
+
+{id:"hum",n:"Mission humanitaire",ink:"#2471a3",pk:5,
+q:[
+{q:"Les efforts en faveur de la valeur de la vie humaine sont appelés…",a:"l'humanitarisme",w:["le socialisme","le racisme","l'individualisme"],e:"Les humanitaires défendent, encouragent et participent à la protection et à l'aide des autres."},
+{q:"Lequel est un acte humanitaire ?",a:"Toutes ces réponses",o:["Faire du bénévolat","Fournir de la nourriture et de l'eau","Défendre les droits des autres","Toutes ces réponses"],e:"Les trois sont des actes humanitaires !"},
+M("Après une catastrophe, des enfants n'ont plus accès à l'école ni aux vaccins.","UNICEF","L'UNICEF protège les droits et le bien-être des enfants."),
+M("Des milliers de familles fuient la guerre et ont besoin d'un abri sûr.","HCR (UNHCR)","Le HCR est l'agence des Nations Unies pour les réfugiés."),
+M("Des blessés dans une zone de guerre ont besoin de médecins.","Médecins Sans Frontières","MSF envoie des équipes médicales là où on en a le plus besoin."),
+M("Un site historique important doit être protégé; on veut aussi promouvoir l'éducation et la culture.","UNESCO","L'UNESCO s'occupe de l'éducation, des sciences et de la culture."),
+M("Les pays du monde doivent se réunir pour maintenir la paix.","ONU","L'ONU compte 193 États membres qui travaillent ensemble pour prévenir et régler les conflits."),
+{q:"Quand les efforts humanitaires sont-ils surtout nécessaires ?",a:"En période de crise : des catastrophes naturelles ou des conflits causés par l'être humain",w:["Pendant les vacances","Seulement pendant les élections","Quand tout va bien"],e:"Les humanitaires fournissent aux gens les ressources pour répondre à leurs besoins et leur offrir la sécurité."},
+{q:"Lequel est un exemple d'organisme humanitaire international ?",a:"Médecins Sans Frontières",w:["La Loi sur les terres du Dominion","Le PCIS","La Charte canadienne des droits et libertés"],e:"Autres exemples : UNICEF, HCR, UNESCO, Amnesty International, World Vision."}],
+g:[
+M("Des personnes sont emprisonnées injustement à cause de leurs opinions.","Amnesty International","Amnesty International défend les droits de la personne partout dans le monde."),
+M("Des familles pauvres ont besoin d'aide pour que leurs enfants mangent, aillent à l'école et sortent de la pauvreté.","World Vision","World Vision (Vision mondiale) est une organisation chrétienne qui aide les enfants et les familles."),
+M("Des réfugiés vivent dans un camp et ont besoin de protection.","HCR (UNHCR)","Le HCR protège les réfugiés."),
+{q:"Quelle est la différence entre « l'humanitarisme » et « un humanitaire » ?",a:"L'humanitarisme, ce sont les efforts pour la valeur de la vie humaine; un humanitaire est une personne qui fait ces efforts",w:["Ce sont des synonymes","Un humanitaire est un organisme; l'humanitarisme est une personne","L'humanitarisme est une loi canadienne"],e:"Terry Fox et Malala Yousafzai sont des humanitaires."},
+P("J'ai couru le Marathon de l'espoir à travers le Canada pour amasser des fonds pour la recherche sur le cancer.","Terry Fox",["Rick Hansen","David Suzuki","Tommy Douglas"],"Terry Fox a couru avec une jambe artificielle en 1980."),
+P("J'ai fait le tour du monde en fauteuil roulant pour sensibiliser les gens aux lésions de la moelle épinière.","Rick Hansen",["Terry Fox","Jean Vanier","Clara Hughes"],"C'était la tournée « Man in Motion »."),
+P("J'ai été premier ministre de la Saskatchewan et on m'appelle le père de l'assurance-maladie au Canada.","Tommy Douglas",["David Suzuki","Rick Hansen","Jean Vanier"],"Grâce à l'assurance-maladie, les soins de santé sont accessibles à tous."),
+P("Je défends le droit des filles à l'éducation et j'ai reçu le prix Nobel de la paix à 17 ans.","Malala Yousafzai",["Mère Teresa","Princesse Diana","Autumn Peltier"],"Malala vient du Pakistan."),
+P("Je suis une jeune Anishinaabe et je défends l'accès à l'eau potable.","Autumn Peltier",["Buffy Sainte-Marie","Malala Yousafzai","Viola Desmond"],"Elle a parlé de l'eau potable devant les Nations Unies."),
+P("Je suis chef cuisinier et je nourris les gens après des catastrophes.","José Andrés",["Norman Borlaug","Oskar Schindler","Jean Vanier"],"Il a fondé World Central Kitchen."),
+P("Je suis une religieuse qui a aidé les pauvres et les malades à Calcutta, en Inde.","Mère Teresa",["Princesse Diana","Malala Yousafzai","June Callwood"],"Elle a reçu le prix Nobel de la paix.")]},
+
+{id:"qui",n:"Qui suis-je ?",ink:"#c2185b",pk:4,gold:1,
+g:[
+{a:"Usain Bolt",c:["J'ai grandi dans une région rurale de la Jamaïque.","Dans mon pays, la compétition « Champs » est très importante.","Je suis devenu le sprinteur le plus rapide du monde."]},
+{a:"Greta Thunberg",c:["Je viens d'un pays scandinave.","Le concept du « lagom » fait partie de ma culture.","Je me bats contre les changements climatiques."]},
+{a:"Coco Chanel",c:["J'ai été élevée dans un orphelinat où j'ai appris à coudre.","J'ai vécu en France dans les années 1920.","Mes vêtements élégants et pratiques ont remplacé les corsets."]},
+{a:"William Shakespeare",c:["Mon père était un membre important de la communauté de Stratford.","J'ai vécu pendant la Renaissance élisabéthaine.","J'ai écrit des pièces sur le destin, le pouvoir et la trahison."]},
+{a:"Frida Kahlo",c:["Je suis née à Mexico en 1907.","Un accident d'autobus m'a causé beaucoup de souffrance.","Je me peignais souvent avec des vêtements traditionnels tehuanes."]},
+{a:"Keith Haring",c:["Je suis un artiste de rue américain.","Mes fresques sont très colorées.","Mes œuvres parlent de justice sociale, comme le SIDA et l'éducation."]},
+{a:"Vincent van Gogh",c:["J'ai vécu dans plusieurs endroits différents.","Mes luttes avec la santé mentale se voient dans mes tableaux.","J'ai peint La Nuit étoilée."]},
+{a:"Salvador Dalí",c:["Je viens de la Catalogne, en Espagne.","Mes œuvres sont inspirées de rêves.","J'étais connu pour mes excentricités et mes phobies."]},
+{a:"Michel-Ange",c:["Je m'inspirais de l'art grec et romain.","Je dessinais l'anatomie humaine avec précision.","J'ai peint la chapelle Sixtine."]},
+{a:"Terry Fox",c:["Je suis un humanitaire canadien.","J'avais une jambe artificielle.","J'ai couru le Marathon de l'espoir."]},
+{a:"Tommy Douglas",c:["J'ai été premier ministre de la Saskatchewan.","Je voulais que tout le monde puisse se faire soigner.","On m'appelle le père de l'assurance-maladie."]}]},
+
+{id:"rep",n:"Construis ta réponse",ink:"#00897b",pk:2,gold:1,
+g:[
+{t:"Comment les gens sont-ils influencés par le lieu et la culture ?",m:"Le lieu où les gens vivent influence leur façon de voir le monde et d'interagir avec lui. Vivre dans un endroit éloigné, sur la côte ou en ville peut changer la façon dont les gens interagissent entre eux. Chaque culture a des valeurs différentes, ce qui influence les croyances et les valeurs des membres de la communauté.",
+s:[["l'idée sur le lieu","Le lieu où les gens vivent influence leur façon de voir le monde et d'interagir avec lui.","Les gens sont influencés.","Le Canada a deux langues officielles."],
+["l'explication","Vivre dans un endroit éloigné, sur la côte ou en ville peut changer la façon dont les gens interagissent entre eux.","C'est comme ça partout.","Les gens aiment voyager pendant les vacances."],
+["l'idée sur la culture","Chaque culture a des valeurs différentes, ce qui influence les croyances et les valeurs des membres de la communauté.","La culture, c'est important.","Toutes les cultures ont exactement les mêmes valeurs."]]},
+{t:"Quels sont des exemples d'organismes humanitaires internationaux ?",m:"Il existe plusieurs organismes humanitaires internationaux qui aident les gens en temps de crise. L'UNICEF protège les droits des enfants et leur donne accès à l'éducation et aux soins. Médecins Sans Frontières envoie des équipes médicales dans les zones de guerre et de catastrophe. Le HCR aide les réfugiés à trouver un abri et la sécurité.",
+s:[["l'introduction","Il existe plusieurs organismes humanitaires internationaux qui aident les gens en temps de crise.","Il y a des organismes.","Le PCIS aide les immigrants à trouver un emploi."],
+["le premier exemple","L'UNICEF protège les droits des enfants et leur donne accès à l'éducation et aux soins.","L'UNICEF est un organisme.","L'UNICEF construit des chemins de fer."],
+["le deuxième exemple","Médecins Sans Frontières envoie des équipes médicales dans les zones de guerre et de catastrophe.","Les médecins sont gentils.","Médecins Sans Frontières protège les sites historiques."],
+["le troisième exemple","Le HCR aide les réfugiés à trouver un abri et la sécurité.","Le HCR existe aussi.","Le HCR organise des fêtes culturelles."]]},
+{t:"Comment la culture change-t-elle au fil du temps ?",m:"La culture change à cause de l'environnement, de la technologie, des contacts avec d'autres sociétés, de l'économie et des changements sociaux et politiques. Ces changements obligent les gens à adapter leurs façons de vivre, leurs valeurs et leurs pratiques. Par exemple, les téléphones intelligents ont changé la façon dont les gens communiquent, et le contact avec les Européens a profondément changé la culture des Premières Nations.",
+s:[["l'idée principale","La culture change à cause de l'environnement, de la technologie, des contacts avec d'autres sociétés, de l'économie et de la politique.","La culture change beaucoup.","La culture ne change jamais."],
+["l'explication","Ces changements obligent les gens à adapter leurs façons de vivre, leurs valeurs et leurs pratiques.","C'est très intéressant.","Les gens n'aiment pas le changement."],
+["l'exemple","Par exemple, les téléphones intelligents ont changé la façon dont les gens communiquent.","Par exemple, les choses changent.","Par exemple, le kimono vient du Japon."]]},
+{t:"Quels sont trois faits que tu as appris sur une autre culture ?",m:"Au Japon, on fait des pique-niques hanami pour admirer les cerisiers en fleurs. Le kimono est un vêtement traditionnel japonais. Ces traditions culturelles se transmettent d'une génération à l'autre.",
+s:[["un fait (pas une opinion !)","Au Japon, on fait des pique-niques hanami pour admirer les cerisiers en fleurs.","La culture japonaise est la meilleure.","Le Japon, c'est cool."],
+["un deuxième fait","Le kimono est un vêtement traditionnel japonais.","J'aimerais aller au Japon.","Les Japonais font tous la même chose."],
+["une conclusion","Ces traditions culturelles se transmettent d'une génération à l'autre.","Voilà.","Notre culture est meilleure que la leur."]]}]},
+
+{id:"atl",n:"Pays de l'Atlantique",ink:"#6d4c41",pk:8,gold:1,g:[]}
+];
+const ATL=ST.find(s=>s.id==="atl"), REGIONS=["Amérique du Nord","Amérique centrale et Caraïbes","Amérique du Sud","Europe","Afrique"];
+[["Canada,Mexique,États-Unis",0],["Belize,Costa Rica,Cuba,République dominicaine,Haïti,Honduras,Jamaïque,Nicaragua,Panama,Les Bahamas",1],["Argentine,Brésil,Colombie,Guyane française,Guyana,Suriname,Uruguay,Venezuela",2],["Belgique,France,Allemagne,Grèce,Islande,Irlande,Pays-Bas,Portugal,Espagne,Royaume-Uni",3],["Angola,Bénin,Cameroun,Congo,Gabon,Gambie,Ghana,Guinée,Côte d'Ivoire,Libéria,Mauritanie,Maroc,Namibie,Nigéria,Sénégal,Sierra Leone,Afrique du Sud,Togo",4]]
+.forEach(([l,r])=>l.split(",").forEach(c=>ATL.g.push({q:`Dans quelle région de l'Atlantique se trouve ce pays : ${c} ?`,a:REGIONS[r],o:REGIONS,e:`${c} : ${REGIONS[r]}.`,t:c,k:"R"})));
+const REG=ST.filter(s=>!s.gold), NAMES=ST[5].g.map(x=>x.a);
+/* ---------- Mini-jeux ---------- */
+const VP=[["Assimilation","Un groupe minoritaire adopte les coutumes du groupe majoritaire"],["Ségrégation","Séparer la société selon la race, l'origine ethnique ou la religion"],["Accommodement","Faire des modifications pour respecter les différences culturelles"],["Pluralisme","Les cultures interagissent tout en gardant leur identité"],["Multiculturalisme","Une société de nombreuses races, religions et groupes ethniques"],["Immigration","Venir dans un pays pour y vivre de façon permanente"],["Rôle","Une fonction ou une tâche dans différentes situations"],["Responsabilité","Un devoir ou une obligation selon nos rôles"]];
+const VP2=[["Xénophobie","La peur ou l'aversion envers les gens d'autres cultures ou d'autres pays"],["Ethnocentrisme","Croire que sa culture est supérieure et juger les autres à partir d'elle"],["Acculturation","Le contact entre les cultures entraîne un échange de pratiques"],["Diversité","Des personnes aux races, religions, expériences et modes de vie différents"],["Humanitarisme","Les efforts en faveur de la valeur de la vie humaine"],["Vision du monde","La façon dont on voit le monde et dont on interagit avec lui"],["Traditions culturelles","Les croyances, coutumes et rituels transmis d'une génération à l'autre"],["Assimilation","Un groupe minoritaire adopte les coutumes du groupe majoritaire"],["Pluralisme","Les cultures interagissent tout en gardant leur identité"]];
+const TL=[[1867,"1867","Début de la plus grande vague d'immigration vers l'Ouest canadien"],[1872,"1872","Loi sur les terres du Dominion : des parcelles de 160 acres"],[1914,"1914","Fin de la plus grande vague d'immigration vers l'Ouest canadien"],[1971,"1971","Le Canada adopte la politique de multiculturalisme"],[1976,"1976","Modifications de la Loi sur l'immigration : plus d'immigrants de pays non européens"],[1982,"1982","Charte canadienne des droits et libertés"],[1988,"1988","Loi sur le multiculturalisme canadien"],[1990,"années 1990","Le racisme et la discrimination deviennent des enjeux clés"],[2021,"2021","Recensement : les Philippines, l'Inde et la Chine sont les principaux pays d'origine"]];
+const MG={
+ voc:{q:{type:"memory",title:"Jeu de mémoire",n:5,pairs:VP,mc:4},g:{type:"memory",title:"Jeu de mémoire expert",n:6,pairs:VP2,mc:4}},
+ div:{q:{type:"sort",title:"Trie les situations",k:"A",n:6,bins:CATS,mc:2},g:{type:"sort",title:"Trie les situations",k:"A",n:6,bins:CATS,mc:4}},
+ cul:{q:{type:"sort",title:"Occidentale ou PNMI ?",k:"W",n:4,bins:WV,mc:4},g:{type:"sort",title:"Occidentale ou PNMI ?",k:"W",n:6,bins:WV,mc:4}},
+ pra:{q:{type:"order",title:"Ligne du temps",n:5,ev:TL.filter(e=>e[0]<1976||e[0]===1982||e[0]===1988||e[0]===2021),mc:4},g:{type:"order",title:"Ligne du temps experte",n:7,ev:TL,mc:4}},
+ hum:{q:{type:"sort",title:"Centre de missions",help:"Envoie chaque mission au bon organisme.",k:"M",n:4,mc:3},g:{type:"sort",title:"Qui a fait quoi ?",help:"Associe chaque description au bon humanitaire.",k:"P",n:5,mc:4}},
+ atl:{g:{type:"sort",title:"Carte de l'Atlantique",help:"Place chaque pays dans sa région.",k:"R",n:10,bins:REGIONS,mc:0}}
+};
+function makeMG(d,pool){
+ if(d.type==="memory"){const pr=shuf(d.pairs).slice(0,d.n);
+  return{mg:"memory",title:d.title,cards:shuf(pr.flatMap((x,i)=>[{id:i,txt:x[0],term:1},{id:i,txt:x[1]}])),open:[],found:[],flips:0,n:pr.length}}
+ if(d.type==="order"){const ev=shuf(d.ev).slice(0,d.n);let ord;do ord=shuf(ev.map((_,i)=>i));while(ord.every((x,i)=>!i||ev[ord[i-1]][0]<ev[x][0]));
+  return{mg:"order",title:d.title,ev,ord,checks:0,ok:[]}}
+ let it=shuf(pool.filter(x=>x.k===d.k));
+ if(!d.bins){const seen=new Set();it=it.filter(x=>!seen.has(x.a)&&seen.add(x.a))}
+ it=it.slice(0,d.n);
+ return{mg:"sort",title:d.title,help:d.help||"Place chaque carte dans la bonne boîte.",bins:d.bins||shuf([...new Set(it.map(x=>x.a))]),items:it.map(x=>({t:x.t,a:x.a,e:x.e})),sel:-1,msg:null}
+}
+const WORDS=[["MONDE","La Terre et tous les peuples qui y vivent."],["TERRE","Pour les PNMI, elle est sacrée."],["UNION","Quand des groupes se rassemblent."],["AIDER","Ce que font les humanitaires."]];
+
+/* ---------- État et sauvegarde ---------- */
+const KEY="passeport-6in-v1", app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=w=>{const W=WORDS[w][0];let p;do p=shuf([0,1,2,3,4]);while(p.filter((x,i)=>W[x]===W[i]).length>1);return p};
+const blank=(w=Math.random()*4|0)=>({perm:mix(w),team:"",w,d:0,gd:0,open:0,score:0,miss:[],seen:[],best:0,run:null,view:"hub"});
+let st=null; try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const ANI=["CASTOR","LOUTRE","BISON","ORIGNAL","RENARD","HIBOU","LYNX","OURS","LOUP","PHOQUE","BALEINE","AIGLE","FAUCON","CARIBOU","LIEVRE","MARMOTTE","RATON","CERF","COYOTE","BELUGA","MORSE","PUMA","TORTUE","GRENOUILLE","CORBEAU","HERON","PELICAN","COUGAR","BLAIREAU","ECUREUIL","HUARD","MOUFFETTE"];
+const chk=n=>Math.imul(n^0x5bd1e995,2654435761)>>>27;
+const encode=()=>{const n=(st.d|st.gd<<5|st.open<<13|st.w<<14|Math.min(1023,st.score/5|0)<<16)>>>0;let s="";for(let i=5;i>=0;i--)s+=B32[n>>>(5*i)&31];return ANI[chk(n)]+"-"+s};
+const decode=t=>{const m=t.toUpperCase().normalize("NFD").replace(/[̀-ͯ\s]/g,"").match(/^([A-Z]+)-?([0-9A-Z]{6})$/);if(!m)return null;
+ let n=0;for(const ch of m[2].replace(/O/g,"0").replace(/[IL]/g,"1").replace(/U/g,"V")){const v=B32.indexOf(ch);if(v<0)return null;n=n*32+v}
+ if(n>=2**26||ANI[chk(n)]!==m[1])return null;return{d:n&31,gd:n>>>5&255,open:n>>>13&1,w:n>>>14&3,score:(n>>>16&1023)*5}};
+const letter=i=>{if(!st.perm)st.perm=mix(st.w);return WORDS[st.w][0][st.perm[i]]};
+const has=(m,i)=>m>>i&1, all=(m,k)=>m===(1<<k)-1;
+const RANKS=[[0,"Touriste"],[5,"Explorateur·rice"],[10,"Ambassadeur·rice"],[20,"Diplomate"]];
+const rank=n=>RANKS.filter(r=>n>=r[0]).pop()[1], nextRank=n=>RANKS.find(r=>r[0]>n);
+const champ=()=>st&&all(st.gd,8);
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.className="confetti";document.body.append(c);const x=c.getContext("2d");
+ const W=c.width=innerWidth,H=c.height=innerHeight,cols=["#f2c14e","#c0392b","#1e8449","#2471a3","#7d3c98","#fff"];
+ const P=Array.from({length:180},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:Math.random()*4-2,vy:2+Math.random()*4,r:Math.random()*6,s:4+Math.random()*6,c:cols[Math.random()*6|0]}));
+ let t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+  if(++t<240)requestAnimationFrame(f);else c.remove()})()}
+
+/* ---------- Choix des questions ---------- */
+function pick(s,gold){
+ const pool=(gold?s.g:s.q).map((q,i)=>({...q,key:s.id+(gold?"g":"q")+i}));
+ const d=(MG[s.id]||{})[gold?"g":"q"], seen=new Set(st.seen);
+ let items=shuf(pool.filter(x=>!d||!d.k||x.k!==d.k)).sort((x,y)=>seen.has(x.key)-seen.has(y.key)).slice(0,d?d.mc:s.pk);
+ st.seen=[...seen,...items.map(x=>x.key)].slice(-400);
+ if(s.id==="qui")items=items.map(x=>({...x,w:others(NAMES,x.a,3)}));
+ if(s.id==="rep")items=items.flatMap(x=>x.s.map(([l,a,...w],i)=>({q:`<span class="mute small">Question d'examen : ${x.t}</span><br>Choisis la meilleure phrase pour ${l}.`,a,w,nr:1,
+  e:i===x.s.length-1?`<b>Réponse modèle complète :</b> ${x.m}`:"Une bonne phrase est précise et répond à la question."})));
+ return d?[makeMG(d,pool),...items]:items;
+}
+const choices=it=>it.mg?[]:it.o?[...it.o]:shuf([it.a,...it.w]);
+function start(sid,gold){const s=ST.find(x=>x.id===sid);const queue=pick(s,gold);st.run={sid,gold,queue,total:queue.length,hint:0,clue:1,fb:null,ch:choices(queue[0])};st.view="play";save();render()}
+function startMarathon(){st.run={sid:"mar",lives:3,streak:0,queue:[randQ()],hint:0,clue:1,fb:null};st.run.ch=choices(st.run.queue[0]);st.view="play";save();render()}
+function randQ(){const s=[...REG,ATL][Math.random()*6|0];const pool=[...(s.q||[]),...s.g];return{...pool[Math.random()*pool.length|0]}}
+
+/* ---------- Écrans ---------- */
+const stationBtn=(s,i,gold)=>{const done=has(gold?st.gd:st.d,i),r=(i*37%13-6)+"deg";
+ return `<button class="st ${done?"done":""}" style="--c:${s.ink};--r:${r}" data-go="${s.id}" data-gold="${gold?1:0}" ${done?"disabled":""}>
+ ${done?`<small>VALIDÉ</small>${gold?`<b>★</b>`:`<b>${letter(i)}</b>`}<small>${s.n}</small>`:`${s.n}<small>${(MG[s.id]||{})[gold?"g":"q"]?"Mini-jeu + questions":gold?s.pk+" défis":s.pk+" questions"}</small>`}</button>`};
+
+function hub(){
+ const regDone=all(st.d,5), gAll=all(st.gd,8);
+ const golds=[...REG,...ST.filter(s=>s.gold)];
+ return `<div class="top"><h2>Équipe ${esc(st.team||"sans nom")}</h2><div class="row">${gAll?`<span class="pill badge">★ Grand voyageur</span>`:""}<span class="pill">${st.score} points</span></div></div>
+ ${gAll?`<div class="card champcard"><b>Passeport Or complété !</b> Votre diplôme vous attend. <button class="b gold" data-v="diplome">Voir notre diplôme</button></div>`:""}
+ <p class="mute">Choisissez une station dans l'ordre que vous voulez. Chaque station commence par un mini-jeu. Réussissez-la pour gagner un tampon et une lettre du code secret.</p>
+ <div class="stamps">${REG.map((s,i)=>stationBtn(s,i,0)).join("")}</div>
+ <div class="card"><h3 style="margin-top:0">Le coffre</h3>${st.open?`<p>Coffre ouvert ! Le mot était <b>${WORDS[st.w][0]}</b>. Le <b>Passeport Or</b> est débloqué.</p>`:
+  regDone?`<p>Vous avez toutes les lettres ! Remettez-les dans le bon ordre pour ouvrir le coffre.</p><button class="b gold" data-v="coffre">Ouvrir le coffre</button>`:
+  `<p class="mute">Obtenez les 5 tampons pour recevoir les 5 lettres du mot secret.</p>`}</div>
+ ${st.open?`<h3>Passeport Or</h3><p class="mute">Des questions plus difficiles et trois stations bonus.</p><div class="stamps">${golds.map((s,i)=>stationBtn(s,i,1)).join("")}</div>
+  <div class="card"><h3 style="margin-top:0">Marathon</h3>${gAll?`<p>Enchaînez les bonnes réponses. Trois erreurs et c'est fini ! Record de l'équipe : <b>${st.best}</b> · Rang : <b>${rank(st.best)}</b>${nextRank(st.best)?` <span class="mute small">(prochain rang, ${nextRank(st.best)[1]}, à ${nextRank(st.best)[0]} de suite)</span>`:""}</p><button class="b gold" data-v="mar">Commencer le marathon</button>`:`<p class="mute">Terminez le Passeport Or pour débloquer le marathon.</p>`}</div>`:""}
+ <div class="card"><b>Code de sauvegarde</b> <span class="mute small">(écrivez-le sur un papier !)</span><div class="code">${encode()}</div>
+ <p class="small mute">Il change quand vous gagnez des points. Sur un autre Chromebook, entrez ce code pour reprendre votre passeport.</p></div>
+ ${st.miss.length?`<details><summary>À revoir (${st.miss.length})</summary><ul>${st.miss.map(m=>`<li>${m}</li>`).join("")}</ul></details>`:""}
+ <p class="row" style="margin-top:20px"><button class="b ghost" data-v="home">Changer d'équipe</button><button class="b ghost" data-v="new">Nouvelle partie</button>${st.confirm?`<span>Sûr ? Les tampons seront effacés (vos nouvelles questions seront différentes).</span><button class="b" data-v="reset">Oui, recommencer</button>`:""}</p>`;
+}
+
+function mgView(it,s){
+ const done=!!st.run.fb, foot=done?`<div class="fb ok"><strong>Mini-jeu réussi !</strong> ${it.mg==="memory"&&it.bonus?"Bonus de mémoire : +10 points. ":""}Place aux questions !</div><p class="row"><button class="b" data-v="next" style="background:${s.ink}">Suivant</button></p>`:"";
+ if(it.mg==="memory")return `<p class="q">${it.title} : retourne deux cartes pour trouver chaque mot et sa définition.</p>
+  <div class="mem">${it.cards.map((c,i)=>{const up=it.open.includes(i)||it.found.includes(i);
+   return `<button data-mc="${i}" class="${up?"up":"down"} ${up&&c.term?"term":""} ${it.found.includes(i)?"found":""}" aria-label="${up?esc(c.txt):"Carte cachée"}" ${it.found.includes(i)||done?"disabled":""}>${up?esc(c.txt):"?"}</button>`}).join("")}</div>
+  <p class="mute small">Paires trouvées : ${it.found.length/2} / ${it.n} · Cartes retournées : ${it.flips}</p>${foot}`;
+ if(it.mg==="order")return `<p class="q">${it.title} : mets les événements dans l'ordre, du plus ancien au plus récent.</p>
+  <ol class="tl">${it.ord.map((e,i)=>{const ok=it.ok.includes(e),ev=it.ev[e];
+   return `<li class="tlr ${ok?"ok":it.checks?"no":""}"><span class="yr">${ok?ev[1]:"?"}</span><span style="flex:1">${esc(ev[2])}</span>${done?"":`<button class="mv" data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>▲</button><button class="mv" data-dn="${i}" aria-label="Descendre" ${i<it.ord.length-1?"":"disabled"}>▼</button>`}</li>`}).join("")}</ol>
+  ${done?"":`<p class="row"><button class="b" data-v="check" style="background:${s.ink}">Vérifier l'ordre</button><span class="mute small">${it.checks?`Les événements bien placés sont en vert, avec leur date.`:""}</span></p>`}${foot}`;
+ const left=it.items.map((x,i)=>[x,i]).filter(([x])=>!x.done);
+ return `<p class="q">${it.title} : ${it.help}</p><p class="mute small">Glisse une carte dans une boîte, ou touche une carte puis une boîte.</p>
+  <div class="cards">${left.map(([x,i])=>`<button class="card2 ${it.sel===i?"sel":""}" draggable="true" data-sc="${i}">${esc(x.t)}</button>`).join("")||""}</div>
+  <div class="bins">${it.bins.map((b,j)=>`<div class="bin" data-sb="${j}" role="button" tabindex="0"><h4>${esc(b)}</h4>${it.items.filter(x=>x.done&&x.a===b).map(x=>`<div class="chip">${esc(x.t)}</div>`).join("")}</div>`).join("")}</div>
+  ${it.msg&&!done?`<div class="fb ${it.msg.ok?"ok":"no"}" style="margin-top:12px">${it.msg.ok?"<strong>Oui !</strong> ":"<strong>Pas là !</strong> "}${esc(it.msg.t)}</div>`:""}${foot}`;
+}
+function mgDone(it){st.run.fb={ok:1};if(it.mg==="memory"&&it.flips<=it.n*2+4){it.bonus=1;st.score+=10}}
+function sortPlace(i,j){const it=st.run.queue[0],x=it.items[i],b=it.bins[j];if(!x||x.done||st.run.fb)return;
+ if(x.a===b){x.done=1;st.score+=x.wr?5:10;it.msg={ok:1,t:x.e||`${x.t} → ${b}`}}
+ else{x.wr=1;it.msg={ok:0,t:`« ${x.t} » ne va pas dans « ${b} ». Essaie une autre boîte !`};const m=x.t;if(!st.miss.includes(m))st.miss=[m,...st.miss].slice(0,12)}
+ it.sel=-1;if(it.items.every(y=>y.done))mgDone(it);save();render()}
+function play(){
+ const r=st.run,it=r.queue[0],mar=r.sid==="mar",s=mar?{n:"Marathon",ink:"#f2c14e"}:ST.find(x=>x.id===r.sid);
+ const clue=!!it.c, fb=r.fb;
+ if(it.mg)return `<div class="top" style="--c:${s.ink}"><h2 style="color:${s.ink}">${s.n}${r.gold?" ★":""}</h2><div class="row"><span class="pill">Il reste ${r.queue.length} étape${r.queue.length>1?"s":""}</span></div></div>
+  <div style="--c:${s.ink}">${mgView(it,s)}</div>${fb?"":`<p class="row" style="margin-top:16px"><button class="b ghost" data-v="hub">Retour au passeport</button></p>`}`;
+ const head=mar?`<span class="pill">${rank(r.streak)}</span><span class="pill">Série : ${r.streak}</span><span class="lives" aria-label="${r.lives} vies">${"●".repeat(r.lives)}${"○".repeat(3-r.lives)}</span>`
+  :`<span class="pill">Il reste ${r.queue.length} question${r.queue.length>1?"s":""}</span>`;
+ const q=clue?`<div class="q">Qui suis-je ?</div>${it.c.slice(0,r.clue).map(c=>`<div class="clue" style="--c:${s.ink}">${c}</div>`).join("")}`:`<div class="q">${it.q}</div>`;
+ const btn=c=>{let cls="";if(fb){if(c===it.a)cls="ok";else if(c===fb.pick)cls="no"}
+  return (r.hid||[]).includes(c)?"":`<button class="${cls}" data-c="${esc(c)}" ${fb?"disabled":""}>${esc(c)}</button>`};
+ return `<div class="top" style="--c:${s.ink}"><h2 style="color:${s.ink}">${s.n}${r.gold?" ★":""}</h2><div class="row">${head}</div></div>
+ ${q}<div class="ch" style="--c:${s.ink}">${r.ch.map(btn).join("")}</div>
+ ${fb?`<div class="fb ${fb.ok?"ok":"no"}"><strong>${fb.ok?"Bravo !":"Pas tout à fait."}</strong> ${fb.ok?"":`La bonne réponse : <b>${esc(it.a)}</b>. `}${it.e||""}
+  ${!fb.ok&&!it.nr&&!mar?`<div class="small mute">Cette question reviendra à la fin de la station.</div>`:""}</div>
+  <p class="row"><button class="b" data-v="next" style="background:${s.ink}">Suivant</button></p>`
+ :`<p class="row" style="margin-top:16px">${clue&&r.clue<3?`<button class="b ghost" data-v="clue">Autre indice (moins de points)</button>`:""}
+  ${!clue&&!mar&&r.ch.length-(r.hid||[]).length>2?`<button class="b ghost" data-v="hint">Indice : enlever un mauvais choix (−5)</button>`:""}
+  ${mar?"":`<button class="b ghost" data-v="hub">Retour au passeport</button>`}</p>`}`;
+}
+
+function answer(c){
+ const r=st.run,it=r.queue[0],ok=c===it.a;r.fb={ok,pick:c};
+ if(r.sid==="mar"){if(ok){r.streak++;st.score+=2}else r.lives--}
+ else if(ok)st.score+=it.c?[15,10,5][r.clue-1]:(r.hint||it.wr)?5:10;
+ else{it.wr=1;const t=(it.c?"Qui suis-je ? "+it.a:it.q).replace(/<[^>]+>/g," ");if(!st.miss.includes(t))st.miss=[t,...st.miss].slice(0,12)}
+ save();render();
+}
+function next(){
+ const r=st.run;
+ if(r.sid==="mar"){if(r.lives<=0){st.best=Math.max(st.best,r.streak);st.view="marend";save();return render()}r.queue=[randQ()]}
+ else{const it=r.queue.shift();if(!r.fb.ok&&!it.nr)r.queue.push(it);
+  if(!r.queue.length){const list=r.gold?[...REG,...ST.filter(s=>s.gold)]:REG,i=list.findIndex(s=>s.id===r.sid);
+   if(r.gold)st.gd|=1<<i;else st.d|=1<<i;st.view=r.gold&&all(st.gd,8)?"champion":"stamp";if(st.view==="champion")st.score+=50;st.last={sid:r.sid,i,gold:r.gold};st.run=null;save();return render()}}
+ Object.assign(r,{hint:0,hid:[],clue:1,fb:null,ch:choices(r.queue[0])});save();render();
+}
+
+function stamp(){const s=ST.find(x=>x.id===st.last.sid),L=st.last;
+ return `<div style="text-align:center;--c:${s.ink}"><h2>Station réussie !</h2><div class="stampbig">VALIDÉ<br>${s.n}${L.gold?"<br>★ OR ★":""}</div>
+ ${L.gold?(all(st.gd,8)?`<p><b>Passeport Or complet !</b> Le marathon est débloqué.</p>`:"<p>Une étoile de plus dans votre Passeport Or.</p>")
+ :`<p>Vous recevez la lettre</p><div class="big">${letter(L.i)}</div><p class="mute">Gardez-la en tête pour le coffre !</p>`}
+ <p><button class="b" data-v="hub">Retour au passeport</button></p></div>`}
+
+function champion(){const d=new Date().toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"});
+ return `<div class="diploma"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><g fill="#f2c14e">${Array.from({length:16},(_,i)=>`<circle cx="${60+52*Math.cos(i*Math.PI/8)}" cy="${60+52*Math.sin(i*Math.PI/8)}" r="9"/>`).join("")}</g><circle cx="60" cy="60" r="50" fill="#f2c14e"/><circle cx="60" cy="60" r="40" fill="none" stroke="#b88a1d" stroke-width="3"/><path d="M60 32l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#b88a1d"/></svg>
+ <p class="dk">Diplôme de</p><h2 class="dt">Grand voyageur culturel</h2><p>décerné à l'équipe</p><p class="dn">${esc(st.team||"sans nom")}</p>
+ <p>pour avoir complété le Passeport culturel <b>et</b> le Passeport Or de l'unité <b>Interactions</b>.</p>
+ <div class="row" style="justify-content:center;gap:24px;margin:14px 0"><div><div class="big" style="--c:#b88a1d">${st.score}</div><div class="small mute">points</div></div><div><div class="big" style="--c:#b88a1d">13</div><div class="small mute">tampons</div></div></div>
+ <p class="small">Le ${d} · Numéro de passeport : <b>${encode()}</b></p>
+ <p class="note">Montrez ce diplôme à votre enseignant·e !</p></div>
+ <p class="row" style="justify-content:center"><button class="b gold" data-v="mar">Défi final : le marathon</button><button class="b ghost" data-v="hub">Retour au passeport</button></p>`}
+function coffre(){const [word,hint]=WORDS[st.w];st.scr=st.scr||shuf([...word]).join("");
+ return `<h2>Le coffre</h2><p>Voici vos lettres. Remettez-les dans le bon ordre pour former un mot de l'unité.</p>
+ <div class="tiles">${[...st.scr].map(l=>`<span class="tile">${l}</span>`).join("")}</div>
+ ${st.chint?`<p class="mute">Indice : ${hint}</p>`:""}
+ <form class="row" id="cf"><input id="cw" autocomplete="off" aria-label="Mot secret" placeholder="Le mot secret"><button class="b gold">Ouvrir</button></form>
+ <p id="cm" aria-live="assertive"></p><p class="row">${st.chint?"":`<button class="b ghost" data-v="chint">Un indice ?</button>`}<button class="b ghost" data-v="hub">Retour</button></p>`}
+
+function home(){return `<h2>Bienvenue, voyageurs !</h2>
+ <p>Votre mission : obtenir les tampons de cinq stations sur l'unité <b>Interactions</b>, puis ouvrir le coffre secret. Les équipes les plus rapides débloquent le <b>Passeport Or</b>.</p>
+ <form class="row" id="nf"><input id="tn" maxlength="30" placeholder="Nom de l'équipe" aria-label="Nom de l'équipe" required><button class="b gold">Commencer l'aventure</button></form>
+ <h3>Vous avez un code de sauvegarde ?</h3>
+ <form class="row" id="rf"><input id="rc" placeholder="Ex. : CASTOR-3K9F2A" aria-label="Code de sauvegarde" autocomplete="off"><input id="rn" maxlength="30" placeholder="Nom de l'équipe" aria-label="Nom de l'équipe (reprise)"><button class="b">Reprendre</button></form>
+ <p id="rm" class="flag" aria-live="assertive"></p>
+ <p class="small" style="margin-top:28px"><a href="#" data-v="prof">Coin de l'enseignant·e</a></p>`}
+
+function prof(){if(!st.profOk)return `<h2>Coin de l'enseignant·e</h2><form class="row" id="pf"><input id="pc" aria-label="Code enseignant" placeholder="Code enseignant"><button class="b">Entrer</button></form><p><button class="b ghost" data-v="home">Retour</button></p>`;
+ const li=(x)=>x.c?`<li><b>${esc(x.a)}</b> — ${x.c.map(esc).join(" / ")}</li>`:x.t?`<li><b>${esc(x.t)}</b><br>${esc(x.m)}</li>`:`<li>${x.f?'<span class="flag">⚑ À vérifier · </span>':""}${x.q} → <b>${esc(x.a)}</b></li>`;
+ return `<h2>Coin de l'enseignant·e</h2>
+ <p>Toutes les réponses ont été vérifiées avec le guide de l'enseignant (IN6 Teacher Copy) et le corrigé de l'examen.</p>
+ <div class="card" style="margin-top:0"><b>Vérifier un passeport</b><p class="small mute">Entrez le numéro de passeport (code de sauvegarde) d'une équipe pour voir sa progression.</p>
+ <form class="row" id="vf"><input id="vc" placeholder="Ex. : CASTOR-3K9F2A" aria-label="Numéro de passeport" autocomplete="off"><button class="b">Vérifier</button></form><p id="vm" aria-live="polite"></p></div>
+ ${ST.map(s=>`<details><summary style="color:${s.ink}">${s.n}</summary>${s.q?`<p><b>Passeport régulier</b></p><ul class="key">${s.q.map(li).join("")}</ul>`:""}<p><b>Passeport Or</b></p><ul class="key">${s.g.map(li).join("")}</ul></details>`).join("")}
+ <details><summary>Mini-jeux : mémoire et ligne du temps</summary><p><b>Paires de mémoire</b></p><ul class="key">${[...VP,...VP2].map(p=>`<li><b>${esc(p[0])}</b> — ${esc(p[1])}</li>`).join("")}</ul><p><b>Ligne du temps</b></p><ul class="key">${TL.map(e=>`<li><b>${e[1]}</b> — ${esc(e[2])}</li>`).join("")}</ul><p class="small mute">Les mini-jeux de tri utilisent les situations, énoncés, missions et pays des stations ci-dessus.</p></details>
+ <p class="row"><button class="b ghost" data-v="home">Retour</button></p>`}
+
+function render(){
+ if(!st||!st.team&&st.view!=="prof"){st=st||blank();if(st.view!=="prof")st.view="home"}
+ const v=st.view;
+ document.documentElement.classList.toggle("champ",!!(st&&st.team&&champ()));
+ app.innerHTML=v==="home"?home():v==="champion"?champion():v==="prof"?prof():v==="play"&&st.run?play():v==="stamp"?stamp():v==="coffre"?coffre()
+  :v==="marend"?`<div style="text-align:center"><h2>Fin du marathon</h2><div class="big">${st.run.streak}</div><p>bonnes réponses de suite · record : <b>${st.best}</b></p><p>Rang de l'équipe : <b class="badge pill">${rank(st.best)}</b></p>${nextRank(st.best)?`<p class="mute small">Prochain rang, ${nextRank(st.best)[1]}, à ${nextRank(st.best)[0]} bonnes réponses de suite.</p>`:`<p>Rang maximal atteint !</p>`}<p class="row" style="justify-content:center"><button class="b gold" data-v="mar">Rejouer</button><button class="b ghost" data-v="hub">Passeport</button></p></div>`:hub();
+ if(v==="champion"&&!st.confettiShown){st.confettiShown=1;save();confetti()}
+ const first=app.querySelector("h2");if(first)first.tabIndex=-1;
+}
+
+/* ---------- Actions ---------- */
+app.addEventListener("click",e=>{
+ const bin=e.target.closest("[data-sb]");if(bin&&st.run&&st.run.queue[0].mg==="sort"){const it=st.run.queue[0];if(it.sel>=0)sortPlace(it.sel,+bin.dataset.sb);return}
+ const t=e.target.closest("button,a");if(!t)return;
+ if(t.dataset.go){st.confirm=0;const g=t.dataset.gold==="1";
+  if(st.run&&st.run.sid===t.dataset.go&&!!st.run.gold===g){st.view="play";save();return render()}
+  return start(t.dataset.go,g)}
+ if(t.dataset.c!==undefined&&st.run&&!st.run.fb)return answer(t.dataset.c);
+ const it=st.run&&st.run.queue[0];
+ if(it&&it.mg&&!st.run.fb){
+  if(t.dataset.sc!==undefined){it.sel=+t.dataset.sc;save();return render()}
+  if(t.dataset.mc!==undefined){const i=+t.dataset.mc;if(it.lock||it.open.includes(i)||it.found.includes(i))return;
+   it.open.push(i);it.flips++;
+   if(it.open.length===2){const [a,b]=it.open.map(k=>it.cards[k]);
+    if(a.id===b.id){it.found.push(...it.open);it.open=[];st.score+=10;if(it.found.length===it.cards.length)mgDone(it)}
+    else{it.lock=1;setTimeout(()=>{if(st.run&&st.run.queue[0]===it){it.open=[];it.lock=0;save();render()}},1100)}}
+   save();return render()}
+  if(t.dataset.up!==undefined||t.dataset.dn!==undefined){const i=+(t.dataset.up??t.dataset.dn),j=t.dataset.up!==undefined?i-1:i+1;[it.ord[i],it.ord[j]]=[it.ord[j],it.ord[i]];save();render();
+   const b=app.querySelector(`[data-${t.dataset.up!==undefined?"up":"dn"}="${j}"]`);if(b)b.focus();return}
+ }
+ const v=t.dataset.v;if(!v)return;e.preventDefault();const r=st.run;
+ if(v==="next")return next();
+ if(v==="check"){const it=r.queue[0];it.checks++;it.ok=it.ord.filter((e,i)=>it.ev[e][0]===[...it.ev].sort((a,b)=>a[0]-b[0])[i][0]);
+  if(it.ok.length===it.ord.length){st.score+=Math.max(it.ord.length*3,it.ord.length*10-10*(it.checks-1));mgDone(it)}}
+ if(v==="hint"){const left=r.ch.filter(c=>c!==r.queue[0].a&&!(r.hid||[]).includes(c));r.hid=[...(r.hid||[]),left[Math.random()*left.length|0]];r.hint=1}
+ if(v==="clue")r.clue++;
+ if(v==="hub"){st.view=st.team?"hub":"home";if(r&&r.sid==="mar")st.run=null}
+ if(v==="home")st.view="home";
+ if(v==="coffre")st.view="coffre";
+ if(v==="diplome"){st.view="champion";st.confettiShown=0}
+ if(v==="chint")st.chint=1;
+ if(v==="mar")return startMarathon();
+ if(v==="new")st.confirm=1;
+ if(v==="reset"){st={...blank(),team:st.team,seen:st.seen,best:st.best}}
+ if(v==="prof")st.view="prof";
+ save();render();
+});
+app.addEventListener("keydown",e=>{const bin=e.target.closest&&e.target.closest("[data-sb]");if(bin&&(e.key==="Enter"||e.key===" ")){e.preventDefault();bin.click()}});
+app.addEventListener("dragstart",e=>{const c=e.target.closest("[data-sc]");if(c)e.dataTransfer.setData("text/plain",c.dataset.sc)});
+app.addEventListener("dragover",e=>{const b=e.target.closest("[data-sb]");if(b){e.preventDefault();b.classList.add("over")}});
+app.addEventListener("dragleave",e=>{const b=e.target.closest("[data-sb]");if(b)b.classList.remove("over")});
+app.addEventListener("drop",e=>{const b=e.target.closest("[data-sb]");if(b){e.preventDefault();sortPlace(+e.dataTransfer.getData("text/plain"),+b.dataset.sb)}});
+app.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id,val=s=>document.getElementById(s).value.trim();
+ if(id==="nf"){st={...blank(),seen:st.seen||[],team:val("tn")};}
+ if(id==="rf"){const d=decode(val("rc"));if(!d){document.getElementById("rm").textContent="Ce code ne fonctionne pas. Vérifiez chaque lettre et le tiret.";return}
+  st={...blank(d.w),seen:st.seen||[],...d,team:val("rn")||"Équipe"};}
+ if(id==="cf"){const g=val("cw").toUpperCase().normalize("NFD").replace(/[̀-ͯ\s]/g,"");
+  if(g===WORDS[st.w][0]){st.open=1;st.score+=20;st.view="hub"}else{const m=document.getElementById("cm");m.textContent="Ce n'est pas le bon mot. Essayez encore !";m.className="flag shake";return}}
+ if(id==="vf"){const d=decode(val("vc")),m=document.getElementById("vm"),n=x=>[...Array(8)].filter((_,i)=>x>>i&1).length;
+  m.innerHTML=!d?'<span class="flag">Code invalide.</span>':`Passeport régulier : <b>${n(d.d)}/5</b> · Passeport Or : <b>${n(d.gd)}/8</b> · Points : <b>environ ${d.score}</b><br>${d.gd===255?'<b style="color:var(--ok)">★ Diplôme de Grand voyageur : oui, Passeport Or complété.</b>':"Passeport Or pas encore complété."}`;return}
+ if(id==="pf"){if(val("pc").toUpperCase()!=="IN6")return;st.profOk=1}
+ save();render();
+});
+render();
+}
+</script></body></html>
